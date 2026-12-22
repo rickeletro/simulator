@@ -2,7 +2,8 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const rawCustomDomain = process.env.VITE_CUSTOM_DOMAIN?.trim() ?? '';
+const DEFAULT_CUSTOM_DOMAIN = 'simulador2027.site';
+const rawCustomDomain = (process.env.VITE_CUSTOM_DOMAIN ?? DEFAULT_CUSTOM_DOMAIN).trim();
 const cleanCustomDomain = rawCustomDomain
   .replace(/^https?:\/\//i, '')
   .replace(/\/+$/, '');

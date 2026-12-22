@@ -38,8 +38,8 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_BASE_PATH: ${{ vars.VITE_CUSTOM_DOMAIN != '' && '/' || format('/{0}/', github.event.repository.name) }}
-          VITE_CUSTOM_DOMAIN: ${{ vars.VITE_CUSTOM_DOMAIN }}
+          VITE_BASE_PATH: /
+          VITE_CUSTOM_DOMAIN: ${{ vars.VITE_CUSTOM_DOMAIN || 'simulador2027.site' }}
           VITE_ADSENSE_CLIENT_ID: ${{ vars.VITE_ADSENSE_CLIENT_ID }}
           VITE_ADSENSE_SLOT_TOP: ${{ vars.VITE_ADSENSE_SLOT_TOP }}
           VITE_ADSENSE_SLOT_SIDEBAR_TOP: ${{ vars.VITE_ADSENSE_SLOT_SIDEBAR_TOP }}

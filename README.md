@@ -55,24 +55,27 @@ O site já atende aos quatro pré-requisitos exigidos pelo Google AdSense:
 - **Páginas institucionais e LGPD:** **Sobre** (`#/sobre`), **Contato** (`#/contato`), **Política de Privacidade** (`#/politica-de-privacidade` com disclosure obrigatório de cookies do Google e botão para limpar dados locais), **Termos de Uso** (`#/termos-de-uso`) e banner discreto de privacidade.
 - **Automação de AdSense, `ads.txt` e domínio próprio:** configurável 100% por variáveis de ambiente no build (sem precisar editar o código).
 
-### Passo 1 — Conecte um domínio próprio (obrigatório para aprovar no AdSense)
+### Passo 1 — Configurar DNS do domínio `simulador2027.site` na GoDaddy
 
-O Google AdSense normalmente **não aprova subdomínios gratuitos com subpasta** (`usuario.github.io/simulator/`). Registre um domínio próprio (ex.: `simulador2027.com.br` no Registro.br, Cloudflare, GoDaddy, etc.) e configure no DNS:
+O projeto já está configurado com o domínio padrão **`simulador2027.site`** (`CNAME`, `base: '/'`, `robots.txt`, `sitemap.xml` e tag `canonical`).
 
-| Tipo | Nome / Host | Valor |
-| :--- | :--- | :--- |
-| `A` | `@` | `185.199.108.153` |
-| `A` | `@` | `185.199.109.153` |
-| `A` | `@` | `185.199.110.153` |
-| `A` | `@` | `185.199.111.153` |
-| `CNAME` | `www` | `rickeletro.github.io` |
+No painel DNS da **GoDaddy** (`simulador2027.site` → **Gerenciar DNS**), remova qualquer registro `A` ou `CNAME` antigo/estacionado de `@` ou `www` e adicione:
 
-Depois, no repositório do GitHub, vá em **Settings → Secrets and variables → Actions → Variables** e crie:
+| Tipo | Nome | Valor | TTL |
+| :--- | :--- | :--- | :--- |
+| `A` | `@` | `185.199.108.153` | Padrão (600s / 1h) |
+| `A` | `@` | `185.199.109.153` | Padrão (600s / 1h) |
+| `A` | `@` | `185.199.110.153` | Padrão (600s / 1h) |
+| `A` | `@` | `185.199.111.153` | Padrão (600s / 1h) |
+| `CNAME` | `www` | `rickeletro.github.io` | Padrão (600s / 1h) |
 
-- `VITE_CUSTOM_DOMAIN`: `seudominio.com.br` (sem `https://` e sem barra final)
-- `VITE_SITE_CONTACT_EMAIL`: seu e-mail público de contato (opcional)
+*(Opcional — IPv6)* Registros `AAAA` para `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
 
-No próximo build, o Vite gera automaticamente `dist/CNAME`, ajusta `base` para `/`, e atualiza `robots.txt` e `sitemap.xml` para o seu domínio.
+Depois, no GitHub (**Settings → Pages**):
+1. Em **Custom domain**, preencha `simulador2027.site` e clique em **Save**.
+2. Aguarde a verificação de DNS e marque **Enforce HTTPS**.
+
+*(Opcional)* Em **Settings → Secrets and variables → Actions → Variables**, você pode definir `VITE_SITE_CONTACT_EMAIL` para exibir seu e-mail público nas páginas de Contato e Privacidade.
 
 ### Passo 2 — Configure seu Google AdSense (`ca-pub-XXXX`)
 
