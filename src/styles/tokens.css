@@ -1,0 +1,60 @@
+:root {
+  /* Palette — Institutional Brazilian Fintech */
+  --color-brand-900: #0a3440;
+  --color-brand-800: #0f4c5c;
+  --color-brand-700: #146377;
+  --color-brand-100: #e3f2f5;
+  --color-brand-50: #f1f8fa;
+
+  --color-accent-600: #0f766e;
+  --color-accent-500: #14b8a6;
+  --color-accent-100: #ccfbf1;
+
+  --color-bg: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-border-strong: #64748b;
+
+  --color-text: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+
+  /* Semantic */
+  --color-ok-bg: #ecfdf5;
+  --color-ok-text: #065f46;
+  --color-ok-border: #6ee7b7;
+
+  --color-warn-bg: #fffbeb;
+  --color-warn-text: #92400e;
+  --color-warn-border: #fcd34d;
+
+  --color-danger-bg: #fef2f2;
+  --color-danger-text: #991b1b;
+  --color-danger-border: #fca5a5;
+
+  --color-info-bg: #eff6ff;
+  --color-info-text: #1e40af;
+  --color-info-border: #93c5fd;
+
+  --color-focus: #0b57d0;
+
+  /* Chart segments */
+  --chart-irpf: #0f4c5c;
+  --chart-social: #0d9488;
+  --chart-iva: #d97706;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* Spacing & Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 6px 20px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 20px 45px rgb(15 23 42 / 0.16);
+}
