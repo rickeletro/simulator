@@ -46,22 +46,53 @@ npm run preview        # Visualiza o build local
 
 ---
 
-## Como configurar o Google AdSense (`ca-pub-XXXX`)
+## Checklist de Aprovação no Google AdSense e Domínio Próprio
 
-O componente reutilizável está em [`src/components/AdSlot.tsx`](src/components/AdSlot.tsx). Em ambiente de desenvolvimento (ou sem ID configurado), ele exibe placeholders discretos com altura mínima reservada para evitar *layout shift* (CLS).
+O site já atende aos quatro pré-requisitos exigidos pelo Google AdSense:
 
-Para ativar anúncios reais em produção:
+- **Conteúdo original e útil:** artigo explicativo e FAQ na página inicial + página dedicada **Guia 2027** (`#/guia-reforma-2027`) com tabelas e 3 exemplos numéricos reais.
+- **Navegação clara e desempenho:** menu responsivo (`SiteHeader`) e rodapé estruturado (`SiteFooter`), carregamento leve e leitura otimizada para celular.
+- **Páginas institucionais e LGPD:** **Sobre** (`#/sobre`), **Contato** (`#/contato`), **Política de Privacidade** (`#/politica-de-privacidade` com disclosure obrigatório de cookies do Google e botão para limpar dados locais), **Termos de Uso** (`#/termos-de-uso`) e banner discreto de privacidade.
+- **Automação de AdSense, `ads.txt` e domínio próprio:** configurável 100% por variáveis de ambiente no build (sem precisar editar o código).
 
-1. No arquivo `.env.local` (ou nas **Variables** do repositório no GitHub):
+### Passo 1 — Conecte um domínio próprio (obrigatório para aprovar no AdSense)
+
+O Google AdSense normalmente **não aprova subdomínios gratuitos com subpasta** (`usuario.github.io/simulator/`). Registre um domínio próprio (ex.: `simulador2027.com.br` no Registro.br, Cloudflare, GoDaddy, etc.) e configure no DNS:
+
+| Tipo | Nome / Host | Valor |
+| :--- | :--- | :--- |
+| `A` | `@` | `185.199.108.153` |
+| `A` | `@` | `185.199.109.153` |
+| `A` | `@` | `185.199.110.153` |
+| `A` | `@` | `185.199.111.153` |
+| `CNAME` | `www` | `rickeletro.github.io` |
+
+Depois, no repositório do GitHub, vá em **Settings → Secrets and variables → Actions → Variables** e crie:
+
+- `VITE_CUSTOM_DOMAIN`: `seudominio.com.br` (sem `https://` e sem barra final)
+- `VITE_SITE_CONTACT_EMAIL`: seu e-mail público de contato (opcional)
+
+No próximo build, o Vite gera automaticamente `dist/CNAME`, ajusta `base` para `/`, e atualiza `robots.txt` e `sitemap.xml` para o seu domínio.
+
+### Passo 2 — Configure seu Google AdSense (`ca-pub-XXXX`)
+
+1. Acesse https://adsense.google.com, cadastre seu domínio próprio e copie seu **Publisher ID** (`ca-pub-XXXXXXXXXXXXXXXX`).
+2. Em **Settings → Secrets and variables → Actions → Variables** no GitHub, adicione:
    ```env
    VITE_ADSENSE_CLIENT_ID=ca-pub-XXXXXXXXXXXXXXXX
    ```
-2. Em [`src/App.tsx`](src/App.tsx), substitua os valores de `slotId` pelos IDs numéricos criados no painel do Google AdSense:
-   - `topo-hero-banner` (horizontal, abaixo do hero)
-   - `lateral-desktop-topo` (rectangle, sidebar desktop)
-   - `lateral-desktop-vertical` (vertical, sidebar desktop)
-   - `entre-resultado-rodape` (horizontal, após o comparativo)
-3. O script oficial `adsbygoogle.js` é injetado automaticamente apenas quando `import.meta.env.PROD` for verdadeiro e `VITE_ADSENSE_CLIENT_ID` estiver preenchido.
+3. *(Opcional — blocos manuais além dos Auto Ads):* crie os blocos de anúncio Display no painel do AdSense e adicione os IDs numéricos correspondentes:
+   ```env
+   VITE_ADSENSE_SLOT_TOP=1234567890
+   VITE_ADSENSE_SLOT_SIDEBAR_TOP=1234567891
+   VITE_ADSENSE_SLOT_SIDEBAR_VERTICAL=1234567892
+   VITE_ADSENSE_SLOT_IN_CONTENT=1234567893
+   ```
+4. No próximo deploy automático, o build fará tudo sozinho:
+   - Injeta `<meta name="google-adsense-account">` e `<script src="...adsbygoogle.js">` no `<head>` do `index.html`.
+   - Gera `dist/ads.txt` na raiz do site (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
+   - Em produção sem `slotId` numérico configurado, os blocos manuais ficam ocultos para nunca exibir caixas vazias durante a análise do Google.
+5. Volte ao painel do AdSense e clique em **Solicitar revisão**.
 
 ---
 

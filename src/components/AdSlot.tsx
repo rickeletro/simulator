@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ADSENSE_CONFIG, isValidNumericSlotId } from '../config/adsense';
 
 export type AdFormat = 'horizontal' | 'rectangle' | 'vertical';
 
@@ -24,7 +25,10 @@ const FORMAT_DIMENSIONS: Record<AdFormat, string> = {
 const ADSENSE_SCRIPT_ID = 'google-adsense-script';
 
 function ensureAdSenseScript(clientId: string): void {
-  if (document.getElementById(ADSENSE_SCRIPT_ID)) {
+  if (
+    document.getElementById(ADSENSE_SCRIPT_ID) ||
+    document.querySelector('script[src*="adsbygoogle.js"]')
+  ) {
     return;
   }
   const script = document.createElement('script');
@@ -41,8 +45,10 @@ export function AdSlot({
   label = 'Publicidade',
   className = '',
 }: AdSlotProps) {
-  const clientId = import.meta.env.VITE_ADSENSE_CLIENT_ID?.trim();
-  const isLive = Boolean(import.meta.env.PROD && clientId);
+  const clientId = ADSENSE_CONFIG.clientId;
+  const hasValidSlot = isValidNumericSlotId(slotId);
+  const isProd = import.meta.env.PROD;
+  const isLive = Boolean(isProd && clientId && hasValidSlot);
   const pushedRef = useRef(false);
 
   useEffect(() => {
@@ -59,6 +65,12 @@ export function AdSlot({
       // Silencia caso bloqueador de anúncios impeça o carregamento
     }
   }, [clientId, isLive]);
+
+  // Em produção sem AdSense configurado ou sem ID numérico do bloco,
+  // não exibe caixas vazias ou placeholders falsos (Auto Ads seguem via <head>).
+  if (isProd && !isLive) {
+    return null;
+  }
 
   return (
     <div

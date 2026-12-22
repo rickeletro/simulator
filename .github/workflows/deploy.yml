@@ -38,9 +38,16 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_BASE_PATH: ${{ vars.VITE_CUSTOM_DOMAIN != '' && '/' || format('/{0}/', github.event.repository.name) }}
+          VITE_CUSTOM_DOMAIN: ${{ vars.VITE_CUSTOM_DOMAIN }}
           VITE_ADSENSE_CLIENT_ID: ${{ vars.VITE_ADSENSE_CLIENT_ID }}
+          VITE_ADSENSE_SLOT_TOP: ${{ vars.VITE_ADSENSE_SLOT_TOP }}
+          VITE_ADSENSE_SLOT_SIDEBAR_TOP: ${{ vars.VITE_ADSENSE_SLOT_SIDEBAR_TOP }}
+          VITE_ADSENSE_SLOT_SIDEBAR_VERTICAL: ${{ vars.VITE_ADSENSE_SLOT_SIDEBAR_VERTICAL }}
+          VITE_ADSENSE_SLOT_IN_CONTENT: ${{ vars.VITE_ADSENSE_SLOT_IN_CONTENT }}
           VITE_LEAD_WEBHOOK_URL: ${{ vars.VITE_LEAD_WEBHOOK_URL }}
+          VITE_CONTACT_WEBHOOK_URL: ${{ vars.VITE_CONTACT_WEBHOOK_URL }}
+          VITE_SITE_CONTACT_EMAIL: ${{ vars.VITE_SITE_CONTACT_EMAIL }}
         run: npm run build
 
       - name: Configure Pages
