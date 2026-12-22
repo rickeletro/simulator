@@ -93,17 +93,15 @@ export function App() {
             <section className="hero" aria-label="Apresentação do simulador">
               <div className="container hero__inner">
                 <div className="hero__eyebrow">Reforma Tributária · Base 2027</div>
-                <h1 className="hero__title">
-                  Simulador Tributário 2027:{' '}
-                  <span className="hero__highlight">
-                    CPF vs. Nanoempreendedor vs. MEI
-                  </span>
-                </h1>
+                <h1 className="hero__title">Simulador Tributário 2027</h1>
+                <p className="hero__tagline">
+                  Abrir MEI, ficar no CPF ou virar Nano? Simule em 10 segundos e
+                  descubra onde sobra mais dinheiro no seu bolso!
+                </p>
                 <p className="hero__subtitle">
-                  Entenda na prática a diferença entre a isenção do{' '}
-                  <strong>IRPF até R$ 5.000/mês</strong> (sobre a renda) e a
-                  cobrança de <strong>IBS e CBS</strong> (sobre o faturamento) —
-                  e descubra o menor imposto para a sua profissão.
+                  Sem &ldquo;contabilês&rdquo;: veja na prática como a isenção
+                  do <strong>IRPF até R$ 5.000/mês</strong> e os novos impostos
+                  (<strong>IBS e CBS</strong>) impactam a sua profissão.
                 </p>
                 <ul className="hero__stats" aria-label="Principais parâmetros de 2027">
                   <li>
