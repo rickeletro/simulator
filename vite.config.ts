@@ -3,11 +3,12 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const DEFAULT_CUSTOM_DOMAIN = 'simulador2027.site';
+const DEFAULT_ADSENSE_CLIENT_ID = 'ca-pub-6767781253209666';
 const rawCustomDomain = (process.env.VITE_CUSTOM_DOMAIN ?? DEFAULT_CUSTOM_DOMAIN).trim();
 const cleanCustomDomain = rawCustomDomain
   .replace(/^https?:\/\//i, '')
   .replace(/\/+$/, '');
-const adsenseClientId = process.env.VITE_ADSENSE_CLIENT_ID?.trim() ?? '';
+const adsenseClientId = (process.env.VITE_ADSENSE_CLIENT_ID ?? DEFAULT_ADSENSE_CLIENT_ID).trim();
 const basePath = cleanCustomDomain
   ? '/'
   : (process.env.VITE_BASE_PATH ?? (process.env.GITHUB_ACTIONS ? '/simulator/' : '/'));

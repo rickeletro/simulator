@@ -1,5 +1,6 @@
 export const ADSENSE_CONFIG = {
-  clientId: import.meta.env.VITE_ADSENSE_CLIENT_ID?.trim() ?? '',
+  clientId:
+    import.meta.env.VITE_ADSENSE_CLIENT_ID?.trim() || 'ca-pub-6767781253209666',
   slots: {
     top: import.meta.env.VITE_ADSENSE_SLOT_TOP?.trim() || 'topo-hero-banner',
     sidebarTop:
