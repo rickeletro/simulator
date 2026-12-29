@@ -1,7 +1,8 @@
 import { useId, useRef, useState } from 'react';
-import { isValidEmail } from '../services/leadService';
-import { submitContactMessage } from '../services/contactService';
 import { CheckCircleIcon, InfoIcon } from '../components/Icons';
+import { SITE_CONFIG } from '../config/site';
+import { submitContactMessage } from '../services/contactService';
+import { isValidEmail } from '../services/leadService';
 
 interface ContactErrors {
   name?: string;
@@ -38,8 +39,9 @@ export function ContactPage() {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
 
-  const publicEmail = import.meta.env.VITE_SITE_CONTACT_EMAIL?.trim();
+  const publicEmail = SITE_CONFIG.contactEmail;
 
   const validate = (): ContactErrors => {
     const next: ContactErrors = {};
@@ -60,6 +62,7 @@ export function ContactPage() {
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmittedNotice(null);
+    setMailtoHref(null);
 
     const nextErrors = validate();
     setErrors(nextErrors);
@@ -77,23 +80,40 @@ export function ContactPage() {
       return;
     }
 
+    const currentName = name.trim();
+    const currentEmail = email.trim();
+    const currentSubject = subject;
+    const currentMessage = message.trim();
+
     setIsSubmitting(true);
     try {
       const result = await submitContactMessage({
-        name,
-        email,
-        subject,
-        message,
+        name: currentName,
+        email: currentEmail,
+        subject: currentSubject,
+        message: currentMessage,
       });
       setName('');
       setEmail('');
       setSubject(SUBJECT_OPTIONS[0]);
       setMessage('');
-      setSubmittedNotice(
-        result.mode === 'webhook'
-          ? 'Mensagem enviada com sucesso! Obrigado pelo contato — responderemos em até 2 dias úteis.'
-          : 'Mensagem registrada com sucesso! (Ambiente sem webhook configurado; em produção o envio é direcionado ao canal oficial.)',
-      );
+
+      if (result.mode === 'webhook') {
+        setSubmittedNotice(
+          'Mensagem enviada com sucesso! Obrigado pelo contato — responderemos em até 2 dias úteis.',
+        );
+      } else {
+        const subjectParam = encodeURIComponent(
+          `[Simulador 2027] ${currentSubject} — ${currentName}`,
+        );
+        const bodyParam = encodeURIComponent(
+          `Nome: ${currentName}\nE-mail: ${currentEmail}\n\n${currentMessage}`,
+        );
+        setMailtoHref(`mailto:${publicEmail}?subject=${subjectParam}&body=${bodyParam}`);
+        setSubmittedNotice(
+          `Mensagem registrada com sucesso! Se preferir agilizar o atendimento, você também pode enviar diretamente para ${publicEmail}.`,
+        );
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -111,14 +131,22 @@ export function ContactPage() {
             <p className="page-article__lead">
               Dúvidas sobre os cálculos de 2027, sugestão de novo CNAE, aviso de
               atualização legislativa ou solicitações de privacidade (LGPD)?
-              Envie sua mensagem abaixo.
+              Envie sua mensagem abaixo ou escreva diretamente para{' '}
+              <a href={`mailto:${publicEmail}`}>{publicEmail}</a>.
             </p>
           </header>
 
           {submittedNotice && (
-            <div className="alert alert--ok" role="status">
+            <div className="alert alert--ok contact-confirmation" role="status">
               <CheckCircleIcon />
-              <p>{submittedNotice}</p>
+              <div>
+                <p>{submittedNotice}</p>
+                {mailtoHref && (
+                  <a href={mailtoHref} className="btn btn--secondary contact-mailto-btn">
+                    Abrir no seu aplicativo de e-mail
+                  </a>
+                )}
+              </div>
             </div>
           )}
 
@@ -246,6 +274,12 @@ export function ContactPage() {
           <h2>Canais e prazos</h2>
           <dl className="sidebar-facts">
             <div>
+              <dt>E-mail direto</dt>
+              <dd>
+                <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
+              </dd>
+            </div>
+            <div>
               <dt>Tempo estimado de resposta</dt>
               <dd>Até 2 dias úteis em horário comercial (horário de Brasília).</dd>
             </div>
@@ -256,14 +290,6 @@ export function ContactPage() {
                 avaliarmos inclusão no catálogo.
               </dd>
             </div>
-            {publicEmail && (
-              <div>
-                <dt>E-mail direto</dt>
-                <dd>
-                  <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
-                </dd>
-              </div>
-            )}
           </dl>
           <div className="alert alert--info">
             <InfoIcon />

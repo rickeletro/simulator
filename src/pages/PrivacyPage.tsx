@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
 import { ShieldCheckIcon, TrashIcon } from '../components/Icons';
+import { SITE_CONFIG } from '../config/site';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 
 interface PrivacyPageProps {
   readonly onNavigate: (route: RouteId) => void;
@@ -16,7 +17,7 @@ const LOCAL_KEYS = [
 
 export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
   const [clearStatus, setClearStatus] = useState<string | null>(null);
-  const publicEmail = import.meta.env.VITE_SITE_CONTACT_EMAIL?.trim();
+  const publicEmail = SITE_CONFIG.contactEmail;
 
   const handleClearLocalData = () => {
     try {
@@ -37,7 +38,9 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
     <div className="container page-wrap">
       <article className="card page-article">
         <header className="page-article__header">
-          <span className="editorial-eyebrow">LGPD & Transparência · Atualizada em 22/12/2026</span>
+          <span className="editorial-eyebrow">
+            LGPD &amp; Transparência · Atualizada em {SITE_CONFIG.lastUpdatedDisplay}
+          </span>
           <h1 className="page-article__title">Política de Privacidade</h1>
           <p className="page-article__lead">
             Esta Política de Privacidade explica de forma clara como o{' '}
@@ -84,11 +87,11 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
         <section className="article-section">
           <h2>3. Publicidade e Cookies de Terceiros (Google AdSense)</h2>
           <p>
-            Este site utiliza (ou está preparado para utilizar) o{' '}
-            <strong>Google AdSense</strong> para exibir anúncios que mantêm a
-            ferramenta gratuita. Fornecedores terceiros, incluindo o Google,
-            utilizam cookies para veicular anúncios com base nas visitas
-            anteriores do usuário a este ou a outros sites na internet.
+            Este site utiliza o <strong>Google AdSense</strong> para exibir
+            anúncios que mantêm a ferramenta gratuita. Fornecedores terceiros,
+            incluindo o Google, utilizam cookies para veicular anúncios com base
+            nas visitas anteriores do usuário a este ou a outros sites na
+            internet.
           </p>
           <ul>
             <li>
@@ -140,8 +143,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
             </li>
           </ul>
           <p>
-            Quando um endpoint de webhook está configurado em produção, o envio
-            é feito por conexão segura (HTTPS) em formato JSON. Não
+            O envio por formulário é realizado via conexão segura (HTTPS) e não
             comercializamos listas de e-mail.
           </p>
         </section>
@@ -160,16 +162,9 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
               }}
             >
               página de Contato
-            </a>
-            {publicEmail ? (
-              <>
-                {' '}
-                ou escrevendo para{' '}
-                <a href={`mailto:${publicEmail}`}>{publicEmail}</a>.
-              </>
-            ) : (
-              '.'
-            )}
+            </a>{' '}
+            ou escrevendo diretamente para{' '}
+            <a href={`mailto:${publicEmail}`}>{publicEmail}</a>.
           </p>
         </section>
 

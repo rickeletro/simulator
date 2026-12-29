@@ -1,6 +1,6 @@
 import { AdSlot } from '../components/AdSlot';
 import { ADSENSE_CONFIG } from '../config/adsense';
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 import { CalculatorIcon } from '../components/Icons';
 
 interface GuidePageProps {

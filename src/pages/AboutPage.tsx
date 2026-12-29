@@ -1,4 +1,4 @@
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 
 interface AboutPageProps {
   readonly onNavigate: (route: RouteId) => void;

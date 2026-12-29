@@ -18,18 +18,28 @@ import {
   type SimulationResult,
 } from './engine/taxEngine';
 import { useEmailGate } from './hooks/useEmailGate';
-import { useHashRoute } from './hooks/useHashRoute';
+import { useRoute } from './hooks/useRoute';
 import { AboutPage } from './pages/AboutPage';
+import {
+  IrpfIbsCbsArticlePage,
+  Mei2027ArticlePage,
+  NanoArticlePage,
+} from './pages/ArticlesPage';
 import { ContactPage } from './pages/ContactPage';
 import { GuidePage } from './pages/GuidePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TermsPage } from './pages/TermsPage';
+import type { RouteId } from './routes';
 
 const DEFAULT_CNAE =
   CNAE_CATALOG.find((item) => item.code === '4321-5/00') ?? CNAE_CATALOG[0]!;
 
-export function App() {
-  const { route, navigate } = useHashRoute();
+interface AppProps {
+  readonly initialRoute?: RouteId;
+}
+
+export function App({ initialRoute }: AppProps) {
+  const { route, navigate } = useRoute(initialRoute);
   const [result, setResult] = useState<SimulationResult | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const pendingInputRef = useRef<SimulationInput | null>(null);
@@ -240,6 +250,11 @@ export function App() {
         )}
 
         {route === 'guia' && <GuidePage onNavigate={navigate} />}
+        {route === 'artigo-nano' && <NanoArticlePage onNavigate={navigate} />}
+        {route === 'artigo-irpf' && (
+          <IrpfIbsCbsArticlePage onNavigate={navigate} />
+        )}
+        {route === 'artigo-mei' && <Mei2027ArticlePage onNavigate={navigate} />}
         {route === 'sobre' && <AboutPage onNavigate={navigate} />}
         {route === 'contato' && <ContactPage />}
         {route === 'privacidade' && <PrivacyPage onNavigate={navigate} />}

@@ -47,7 +47,7 @@ jobs:
           VITE_ADSENSE_SLOT_IN_CONTENT: ${{ vars.VITE_ADSENSE_SLOT_IN_CONTENT }}
           VITE_LEAD_WEBHOOK_URL: ${{ vars.VITE_LEAD_WEBHOOK_URL }}
           VITE_CONTACT_WEBHOOK_URL: ${{ vars.VITE_CONTACT_WEBHOOK_URL }}
-          VITE_SITE_CONTACT_EMAIL: ${{ vars.VITE_SITE_CONTACT_EMAIL }}
+          VITE_SITE_CONTACT_EMAIL: ${{ vars.VITE_SITE_CONTACT_EMAIL || 'ricardo.souza.net@hotmail.com' }}
         run: npm run build
 
       - name: Configure Pages

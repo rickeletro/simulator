@@ -1,4 +1,4 @@
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 import { BookOpenIcon } from './Icons';
 
 interface HomeEditorialSectionProps {
@@ -115,6 +115,67 @@ export function HomeEditorialSection({
           </a>
         </div>
       </article>
+
+      <section className="card articles-section" aria-labelledby="artigos-heading">
+        <div className="editorial-card__header">
+          <span className="editorial-eyebrow">Aprofunde seu conhecimento</span>
+          <h2 id="artigos-heading" className="section-title">
+            Artigos em destaque sobre 2027
+          </h2>
+        </div>
+        <div className="articles-grid">
+          <article className="article-card">
+            <h3>Nanoempreendedor em 2027</h3>
+            <p>
+              Regras da LC nº 214/2025, trava de CNAE do MEI, diferença entre R$
+              54.999,99 e R$ 55.000,00 e impacto no INSS.
+            </p>
+            <a
+              href={ROUTE_PATHS['artigo-nano']}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('artigo-nano');
+              }}
+            >
+              Ler artigo completo →
+            </a>
+          </article>
+
+          <article className="article-card">
+            <h3>IRPF até R$ 5.000 vs. IBS e CBS</h3>
+            <p>
+              Tabela faixa a faixa mostrando por que a isenção de renda não
+              elimina os tributos sobre consumo para autônomos.
+            </p>
+            <a
+              href={ROUTE_PATHS['artigo-irpf']}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('artigo-irpf');
+              }}
+            >
+              Ler artigo completo →
+            </a>
+          </article>
+
+          <article className="article-card">
+            <h3>MEI em 2027 e profissões vedadas</h3>
+            <p>
+              Evolução do teto até R$ 110 mil, composição do DAS, parcela isenta
+              no IRPF e alternativas para TI, saúde e intelectuais.
+            </p>
+            <a
+              href={ROUTE_PATHS['artigo-mei']}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('artigo-mei');
+              }}
+            >
+              Ler artigo completo →
+            </a>
+          </article>
+        </div>
+      </section>
 
       <section className="card faq-card" aria-labelledby="faq-heading">
         <h2 id="faq-heading" className="section-title">

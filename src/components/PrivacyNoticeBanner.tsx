@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
+import { useEffect, useState } from 'react';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 
 export const COOKIE_NOTICE_STORAGE_KEY = 'sim2027_cookie_notice_ack';
 
@@ -8,6 +8,9 @@ interface PrivacyNoticeBannerProps {
 }
 
 function isAcknowledged(): boolean {
+  if (typeof window === 'undefined') {
+    return true;
+  }
   try {
     return window.localStorage.getItem(COOKIE_NOTICE_STORAGE_KEY) === 'true';
   } catch {
@@ -16,7 +19,14 @@ function isAcknowledged(): boolean {
 }
 
 export function PrivacyNoticeBanner({ onNavigate }: PrivacyNoticeBannerProps) {
-  const [visible, setVisible] = useState<boolean>(() => !isAcknowledged());
+  // Inicia oculto para manter consistência entre HTML pré-renderizado (SSR) e hidratação
+  const [visible, setVisible] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isAcknowledged()) {
+      setVisible(true);
+    }
+  }, []);
 
   if (!visible) {
     return null;
@@ -39,8 +49,8 @@ export function PrivacyNoticeBanner({ onNavigate }: PrivacyNoticeBannerProps) {
       <div className="container privacy-banner__inner">
         <p>
           Utilizamos armazenamento local (<code>localStorage</code>) para
-          lembrar suas preferências e podemos exibir anúncios via Google AdSense
-          (que usa cookies para relevância). Saiba mais na nossa{' '}
+          lembrar suas preferências e exibimos anúncios via Google AdSense (que
+          utiliza cookies para relevância). Saiba mais na nossa{' '}
           <a
             href={ROUTE_PATHS.privacidade}
             onClick={(e) => {

@@ -1,4 +1,5 @@
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
+import { SITE_CONFIG } from '../config/site';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 
 interface SiteFooterProps {
   readonly onNavigate: (route: RouteId) => void;
@@ -36,6 +37,30 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             <li>
               <a href={ROUTE_PATHS.guia} onClick={(e) => handleLink(e, 'guia')}>
                 Guia da Reforma 2027
+              </a>
+            </li>
+            <li>
+              <a
+                href={ROUTE_PATHS['artigo-nano']}
+                onClick={(e) => handleLink(e, 'artigo-nano')}
+              >
+                Nanoempreendedor 2027
+              </a>
+            </li>
+            <li>
+              <a
+                href={ROUTE_PATHS['artigo-irpf']}
+                onClick={(e) => handleLink(e, 'artigo-irpf')}
+              >
+                IRPF R$ 5.000 vs. IBS/CBS
+              </a>
+            </li>
+            <li>
+              <a
+                href={ROUTE_PATHS['artigo-mei']}
+                onClick={(e) => handleLink(e, 'artigo-mei')}
+              >
+                MEI R$ 110 mil em 2027
               </a>
             </li>
             <li>
@@ -79,7 +104,8 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
 
       <div className="container site-footer__bottom">
         <p>
-          © 2026 Simulador Tributário 2027 · Dados revisados em 22/12/2026.
+          © 2026 {SITE_CONFIG.name} · Dados revisados em{' '}
+          {SITE_CONFIG.lastUpdatedDisplay}.
         </p>
         <p>
           Valores estimativos para fins educacionais. Consulte sempre um

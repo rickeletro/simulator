@@ -1,4 +1,5 @@
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
+import { SITE_CONFIG } from '../config/site';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 
 interface TermsPageProps {
   readonly onNavigate: (route: RouteId) => void;
@@ -9,7 +10,9 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
     <div className="container page-wrap">
       <article className="card page-article">
         <header className="page-article__header">
-          <span className="editorial-eyebrow">Legal · Atualizado em 22/12/2026</span>
+          <span className="editorial-eyebrow">
+            Legal · Atualizado em {SITE_CONFIG.lastUpdatedDisplay}
+          </span>
           <h1 className="page-article__title">Termos de Uso</h1>
           <p className="page-article__lead">
             Ao utilizar o <strong>Simulador Tributário 2027</strong>, você

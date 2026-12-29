@@ -1,10 +1,13 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { submitLead } from '../services/leadService';
 
 export const SIMULATION_COUNT_KEY = 'sim2027_simulation_count';
 export const LEAD_UNLOCKED_KEY = 'sim2027_lead_unlocked';
 
 function readCount(): number {
+  if (typeof window === 'undefined') {
+    return 0;
+  }
   try {
     const raw = window.localStorage.getItem(SIMULATION_COUNT_KEY);
     const parsed = raw ? Number.parseInt(raw, 10) : 0;
@@ -15,6 +18,9 @@ function readCount(): number {
 }
 
 function writeCount(value: number): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
   try {
     window.localStorage.setItem(SIMULATION_COUNT_KEY, String(value));
   } catch {
@@ -23,6 +29,9 @@ function writeCount(value: number): void {
 }
 
 function readUnlocked(): boolean {
+  if (typeof window === 'undefined') {
+    return false;
+  }
   try {
     return window.localStorage.getItem(LEAD_UNLOCKED_KEY) === 'true';
   } catch {
@@ -31,6 +40,9 @@ function readUnlocked(): boolean {
 }
 
 function writeUnlocked(): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
   try {
     window.localStorage.setItem(LEAD_UNLOCKED_KEY, 'true');
   } catch {
@@ -52,11 +64,17 @@ export interface UseEmailGateResult {
 }
 
 export function useEmailGate(): UseEmailGateResult {
-  const [simulationCount, setSimulationCount] = useState<number>(() => readCount());
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => readUnlocked());
+  // Inicializa determinístico para evitar divergência de hidratação SSR
+  const [simulationCount, setSimulationCount] = useState<number>(0);
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const pendingActionRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    setSimulationCount(readCount());
+    setIsUnlocked(readUnlocked());
+  }, []);
 
   const incrementAndRun = useCallback((action: () => void) => {
     const next = readCount() + 1;

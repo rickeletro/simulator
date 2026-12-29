@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { ROUTE_PATHS, type RouteId } from '../hooks/useHashRoute';
+import { ROUTE_PATHS, type RouteId } from '../routes';
 import { CalculatorIcon, CloseIcon, MenuIcon } from './Icons';
 
 interface SiteHeaderProps {

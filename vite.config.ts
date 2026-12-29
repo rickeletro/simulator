@@ -18,11 +18,16 @@ const siteUrl = cleanCustomDomain
   : 'https://rickeletro.github.io/simulator/';
 
 function adsenseAndPagesPlugin(): Plugin {
+  let isSsrBuild = false;
+
   return {
     name: 'adsense-and-pages-plugin',
     apply: 'build',
+    configResolved(config) {
+      isSsrBuild = Boolean(config.build.ssr);
+    },
     transformIndexHtml(html) {
-      if (!adsenseClientId) {
+      if (isSsrBuild || !adsenseClientId) {
         return html;
       }
       const tags = [
@@ -47,17 +52,15 @@ function adsenseAndPagesPlugin(): Plugin {
       return { html, tags };
     },
     generateBundle() {
+      if (isSsrBuild) {
+        return;
+      }
+
       const sitemapUrl = `${siteUrl}sitemap.xml`;
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
         source: `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`,
-      });
-
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${siteUrl}</loc>\n    <lastmod>2026-12-22</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`,
       });
 
       if (cleanCustomDomain) {
@@ -91,7 +94,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
-      exclude: ['src/test/**', 'src/main.tsx', '**/*.d.ts'],
+      exclude: ['src/test/**', 'src/main.tsx', 'src/entry-server.tsx', '**/*.d.ts'],
     },
   },
 });
